@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JUST-CLIMATE | INGENIO (CSIC-UPV) &amp; AQR (UB)</title>
+  <meta name="description" content="Peripheries at the core of climate change: how just transition territories adapt (JUST-CLIMATE). Plan Nacional I+D+I 2025 project hosted at INGENIO (CSIC-UPV) and AQR (Universitat de Barcelona)." />
+
+  <!-- INGENIO-inspired editorial typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       INGENIO (CSIC-UPV) VISUAL IDENTITY & COLOUR CODING
+       Edit these :root variables to fine-tune exact brand hex codes
+       ============================================================ */
+    :root {
+      --ingenio-red: #C8102E;          /* Primary CSIC-UPV / INGENIO Crimson */
+      --ingenio-red-dark: #9E0B22;
+      --ingenio-red-soft: #FDF2F4;
+      --ingenio-black: #14171A;        /* Primary high-contrast ink */
+      --ingenio-charcoal: #262B31;     /* Dark slate header/footer */
+      --ingenio-muted: #59626C;        /* Secondary editorial body copy */
+      --ingenio-border: #E2E6EA;       /* Crisp architectural hairlines */
+      --ingenio-surface: #F5F6F8;      /* Subtle section background */
+      --ingenio-white: #FFFFFF;
+
+      /* INGENIO Research Focal Area Colour Coding */
+      --fa1-sustainability: #0F766E;   /* FA1: Sustainability Transformations */
+      --fa2-governance: #1D4ED8;       /* FA2: STI Governance */
+      --fa3-collaborative: #B45309;    /* FA3: Collaborative Processes */
+      --fa4-humancapital: #C8102E;     /* FA4: Science, Tech & Human Capital */
+      --fa5-cultural: #6D28D9;         /* FA5: Cultural Dimensions */
+
+      --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 2px;                   /* Crisp, clean INGENIO editorial corners */
+      --max-w: 1200px;
+      --transition: 180ms ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      color: var(--ingenio-black);
+      background: var(--ingenio-white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--ingenio-red); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--ingenio-red-dark); text-decoration: underline; }
+    img, svg { display: block; max-width: 100%; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ============================================================
+       TOP INSTITUTIONAL UTILITY BAR (INGENIO [CSIC-UPV])
+       ============================================================ */
+    .top-bar {
+      background: var(--ingenio-black);
+      color: #D5D9DF;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      border-bottom: 3px solid var(--ingenio-red);
+    }
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+    }
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .top-bar-left a { color: #FFFFFF; font-weight: 600; }
+    .top-bar-left a:hover { color: #F5B8C2; text-decoration: none; }
+    .grant-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.08);
+      padding: 0.15rem 0.6rem;
+      border-left: 2px solid var(--ingenio-red);
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: #F3F4F6;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .lang-btn {
+      background: transparent;
+      color: #D5D9DF;
+      border: none;
+      padding: 0.2rem 0.65rem;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .lang-btn.active {
+      background: var(--ingenio-red);
+      color: #FFFFFF;
+    }
+
+    /* ============================================================
+       MAIN NAVIGATION HEADER
+       ============================================================ */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--ingenio-border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none !important;
+      color: var(--ingenio-black);
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      background: var(--ingenio-red);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--ingenio-black);
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--ingenio-muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav.primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-link {
+      background: none;
+      border: none;
+      padding: 0.6rem 0.9rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ingenio-charcoal);
+      cursor: pointer;
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-link:hover { color: var(--ingenio-red); }
+    .nav-link.active { color: var(--ingenio-red); }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0.9rem;
+      right: 0.9rem;
+      bottom: 0;
+      height: 2px;
+      background: var(--ingenio-red);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--ingenio-border);
+      padding: 0.45rem 0.7rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--ingenio-black);
+    }
+
+    /* ============================================================
+       PAGE VIEW SWITCHER & TYPOGRAPHY SYSTEM
+       ============================================================ */
+    .page-view { display: none; animation: fadeIn 220ms ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section { padding: 4.25rem 0; }
+    .section-alt { background: var(--ingenio-surface); border-top: 1px solid var(--ingenio-border); border-bottom: 1px solid var(--ingenio-border); }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ingenio-red);
+      margin-bottom: 0.75rem;
+    }
+    .section-kicker::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--ingenio-red);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--ingenio-black);
+      line-height: 1.22;
+    }
+    h1 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 1rem; }
+    h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 0.5rem; }
+    p.lead { font-size: 1.1rem; color: var(--ingenio-muted); max-width: 72ch; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.4rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none !important;
+    }
+    .btn-primary { background: var(--ingenio-red); color: #FFFFFF; border-color: var(--ingenio-red); }
+    .btn-primary:hover { background: var(--ingenio-red-dark); border-color: var(--ingenio-red-dark); color: #FFFFFF; }
+    .btn-outline { background: transparent; color: var(--ingenio-black); border-color: var(--ingenio-black); }
+    .btn-outline:hover { background: var(--ingenio-black); color: #FFFFFF; }
+    .btn-ghost { background: transparent; color: var(--ingenio-red); padding: 0; border: none; }
+    .btn-ghost:hover { color: var(--ingenio-red-dark); }
+
+    /* ============================================================
+       HERO (INGENIO CLEAN EDITORIAL SPLIT)
+       ============================================================ */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      background:
+        linear-gradient(90deg, rgba(20,23,26,0.03) 1px, transparent 1px) 0 0 / 48px 48px,
+        var(--ingenio-white);
+      border-bottom: 1px solid var(--ingenio-border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .fa-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.65rem;
+      border: 1px solid var(--ingenio-border);
+      background: var(--ingenio-white);
+      color: var(--ingenio-charcoal);
+    }
+    .fa-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+
+    .hero-panel {
+      background: var(--ingenio-charcoal);
+      color: #FFFFFF;
+      padding: 2rem;
+      border-top: 4px solid var(--ingenio-red);
+    }
+    .hero-panel h3 { color: #FFFFFF; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.25rem; color: #F5B8C2; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .kpi-num { font-family: var(--font-display); font-size: 1.85rem; font-weight: 800; line-height: 1; color: #FFFFFF; }
+    .kpi-label { font-size: 0.78rem; color: #CBD2D9; margin-top: 0.35rem; }
+    .hero-panel-note { font-size: 0.84rem; color: #D5D9DF; line-height: 1.55; }
+
+    /* ============================================================
+       FUNDING ACKNOWLEDGMENT STRIP (AEI / MICIU / FEDER)
+       ============================================================ */
+    .funding-banner {
+      background: var(--ingenio-surface);
+      border-bottom: 1px solid var(--ingenio-border);
+      padding: 1.35rem 0;
+    }
+    .funding-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .funding-logos {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #FFFFFF;
+      border: 1px solid var(--ingenio-border);
+      padding: 0.45rem 0.8rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ingenio-charcoal);
+      line-height: 1.2;
+    }
+    .funding-copy {
+      max-width: 520px;
+      font-size: 0.8rem;
+      color: var(--ingenio-muted);
+      line-height: 1.45;
+    }
+
+    /* ============================================================
+       EDITORIAL CARDS, GRIDS & FOCAL AREA STRIPS
+       ============================================================ */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+
+    .card {
+      background: var(--ingenio-white);
+      border: 1px solid var(--ingenio-border);
+      padding: 1.75rem;
+      transition: border-color var(--transition), transform var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { border-color: var(--ingenio-black); }
+    .card-top-bar { border-top-width: 3px; }
+    .card-fa1 { border-top-color: var(--fa1-sustainability); }
+    .card-fa2 { border-top-color: var(--fa2-governance); }
+    .card-fa3 { border-top-color: var(--fa3-collaborative); }
+    .card-fa4 { border-top-color: var(--fa4-humancapital); }
+
+    .card-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ingenio-red);
+      margin-bottom: 0.5rem;
+    }
+    .card p { font-size: 0.92rem; color: var(--ingenio-muted); }
+    .card-footer-link {
+      margin-top: auto;
+      padding-top: 1.1rem;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ingenio-red);
+      cursor: pointer;
+    }
+
+    /* Interactive Territory Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--ingenio-border);
+      padding-bottom: 0.75rem;
+    }
+    .tab-btn {
+      background: var(--ingenio-white);
+      border: 1px solid var(--ingenio-border);
+      padding: 0.55rem 1.1rem;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ingenio-charcoal);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .tab-btn.active {
+      background: var(--ingenio-black);
+      color: #FFFFFF;
+      border-color: var(--ingenio-black);
+    }
+    .territory-box {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2rem;
+      background: var(--ingenio-white);
+      border: 1px solid var(--ingenio-border);
+      border-left: 4px solid var(--ingenio-red);
+      padding: 2rem;
+    }
+    .meta-list { list-style: none; display: grid; gap: 0.65rem; }
+    .meta-list li {
+      font-size: 0.88rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--ingenio-border);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .meta-list strong { color: var(--ingenio-black); }
+
+    /* Tables & Gantt Chart */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--ingenio-border); background: #FFFFFF; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--ingenio-border); text-align: left; }
+    th {
+      background: var(--ingenio-charcoal);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .gantt-cell { text-align: center; width: 32px; padding: 0.4rem 0.2rem; }
+    .gantt-bar { display: block; height: 14px; background: var(--ingenio-red); }
+    .gantt-bar.fa1 { background: var(--fa1-sustainability); }
+    .gantt-bar.fa2 { background: var(--fa2-governance); }
+    .gantt-bar.fa3 { background: var(--fa3-collaborative); }
+    .gantt-bar.dark { background: var(--ingenio-charcoal); }
+
+    /* Team Cards */
+    .team-card {
+      background: #FFFFFF;
+      border: 1px solid var(--ingenio-border);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .team-header { display: flex; align-items: center; gap: 1rem; }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      background: var(--ingenio-charcoal);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--ingenio-red);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .role-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ingenio-red);
+      background: var(--ingenio-red-soft);
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.25rem;
+    }
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--ingenio-border);
+    }
+    .profile-link {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid var(--ingenio-border);
+      color: var(--ingenio-charcoal);
+    }
+    .profile-link:hover { border-color: var(--ingenio-red); color: var(--ingenio-red); text-decoration: none; }
+
+    /* Publications & Search Controls */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .search-input {
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--ingenio-border);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      min-width: 260px;
+    }
+    .search-input:focus { outline: none; border-color: var(--ingenio-red); }
+    .pub-item {
+      background: #FFFFFF;
+      border: 1px solid var(--ingenio-border);
+      border-left: 3px solid var(--ingenio-charcoal);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .pub-item:hover { border-left-color: var(--ingenio-red); }
+    .pub-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .oa-badge {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      padding: 0.12rem 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .type-badge {
+      background: var(--ingenio-surface);
+      color: var(--ingenio-charcoal);
+      padding: 0.12rem 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+    }
+
+    /* Open Data FAIR Matrix */
+    .fair-letter {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--ingenio-red);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Footer (INGENIO Official Style) */
+    footer.site-footer {
+      background: var(--ingenio-black);
+      color: #CBD2D9;
+      border-top: 4px solid var(--ingenio-red);
+      padding: 3.5rem 0 2rem;
+      font-size: 0.85rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 2.25rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+    }
+    .footer-links { list-style: none; display: grid; gap: 0.45rem; }
+    .footer-links a, .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #CBD2D9;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .footer-links a:hover, .footer-links button:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: #9AA5B1;
+    }
+    .footer-emblems {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .footer-emblem {
+      background: #FFFFFF;
+      color: var(--ingenio-black);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Modals & Cookie Banner */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,23,26,0.72);
+      z-index: 1200;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFFFFF;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      border-top: 4px solid var(--ingenio-red);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+    .modal-close {
+      background: var(--ingenio-surface);
+      border: 1px solid var(--ingenio-border);
+      padding: 0.3rem 0.65rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--ingenio-charcoal);
+      color: #FFFFFF;
+      border-top: 3px solid var(--ingenio-red);
+      padding: 1rem 1.5rem;
+      z-index: 1100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+    .cookie-banner.hidden { display: none; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .territory-box, .footer-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .mobile-toggle { display: inline-block; }
+      nav.primary-nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        border-bottom: 2px solid var(--ingenio-red);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 1.5rem 1.25rem;
+      }
+      nav.primary-nav.open { display: flex; }
+      .nav-link { text-align: left; padding: 0.7rem 0; }
+      .nav-link.active::after { left: 0; right: auto; width: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP INSTITUTIONAL BAR (INGENIO [CSIC-UPV]) -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <a href="https://www.ingenio.upv.es/en/inicio-english/" target="_blank" rel="noopener">INGENIO [CSIC-UPV]</a>
+        <span>·</span>
+        <a href="https://www.ub.edu/aqr/" target="_blank" rel="noopener">AQR [Universitat de Barcelona]</a>
+        <span class="grant-pill" title="Plan Estatal I+D+I 2025">PID2025-XXXXXX-I00 · AEI / MICIU / UE</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" onclick="navigate('home'); return false;">
+        <div class="brand-mark">JC</div>
+        <div class="brand-text">
+          <span class="brand-title">JUST-CLIMATE</span>
+          <span class="brand-sub" data-en="INGENIO (CSIC-UPV) · Plan Nacional 2025" data-es="INGENIO (CSIC-UPV) · Plan Nacional 2025">INGENIO (CSIC-UPV) · Plan Nacional 2025</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Menu">MENU ☰</button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home" onclick="navigate('home')" data-en="Home" data-es="Inicio">Home</button>
+        <button class="nav-link" data-page="project" onclick="navigate('project')" data-en="The Project" data-es="El Proyecto">The Project</button>
+        <button class="nav-link" data-page="team" onclick="navigate('team')" data-en="Research Team" data-es="Equipo">Research Team</button>
+        <button class="nav-link" data-page="publications" onclick="navigate('publications')" data-en="Publications" data-es="Resultados">Publications</button>
+        <button class="nav-link" data-page="data" onclick="navigate('data')" data-en="Open Data" data-es="Datos Abiertos">Open Data</button>
+        <button class="nav-link" data-page="news" onclick="navigate('news')" data-en="News &amp; Events" data-es="Actualidad">News &amp; Events</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         PAGE 1: HOME
+         ============================================================ -->
+    <section id="page-home" class="page-view active">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-meta">
+              <span class="fa-tag"><span class="fa-dot" style="background:var(--fa1-sustainability)"></span> <span data-en="FA1: Sustainability Transformations" data-es="AF1: Transformaciones hacia la Sostenibilidad">FA1: Sustainability Transformations</span></span>
+              <span class="fa-tag"><span class="fa-dot" style="background:var(--fa2-governance)"></span> <span data-en="FA2: STI Governance" data-es="AF2: Gobernanza CTI">FA2: STI Governance</span></span>
+              <span class="fa-tag"><span class="fa-dot" style="background:var(--fa4-humancapital)"></span> <span data-en="FA4: Human Capital" data-es="AF4: Capital Humano">FA4: Human Capital</span></span>
+            </div>
+
+            <h1 data-en="Peripheries at the core of climate change: how just transition territories adapt"
+                data-es="Periferias en el núcleo del cambio climático: cómo se adaptan los territorios en transición justa">
+              Peripheries at the core of climate change: how just transition territories adapt
+            </h1>
+
+            <p class="lead" style="margin-top:1.15rem;"
+               data-en="Regions structurally dependent on carbon- and emission-intensive industries face the steepest decarbonisation costs alongside the weakest institutional capacities. JUST-CLIMATE investigates how multi-scalar governance, innovation systems, and labour participation build transformative resilience and socially just green transitions across Europe."
+               data-es="Las regiones estructuralmente dependientes de industrias intensivas en carbono afrontan los mayores costes de la descarbonización con menores capacidades institucionales. JUST-CLIMATE investiga cómo la gobernanza multiescalar, los sistemas de innovación y la participación laboral construyen resiliencia transformadora y transiciones verdes socialmente justas en Europa.">
+              Regions structurally dependent on carbon- and emission-intensive industries face the steepest decarbonisation costs alongside the weakest institutional capacities. JUST-CLIMATE investigates how multi-scalar governance, innovation systems, and labour participation build transformative resilience and socially just green transitions across Europe.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="navigate('project')" data-en="Objectives &amp; Methodology →" data-es="Objetivos y Metodología →">Objectives &amp; Methodology →</button>
+              <button class="btn btn-outline" onclick="navigate('data')" data-en="FAIR Open Data &amp; Ethics" data-es="Datos Abiertos FAIR y Ética">FAIR Open Data &amp; Ethics</button>
+            </div>
+          </div>
+
+          <aside class="hero-panel">
+            <h3 data-en="Project Snapshot · Plan Nacional 2025" data-es="Ficha del Proyecto · Plan Nacional 2025">Project Snapshot · Plan Nacional 2025</h3>
+            <div class="kpi-grid">
+              <div>
+                <div class="kpi-num">4</div>
+                <div class="kpi-label" data-en="Iberian Just Transition Case Regions" data-es="Regiones Ibéricas de Transición Justa">Iberian Just Transition Case Regions</div>
+              </div>
+              <div>
+                <div class="kpi-num">~80</div>
+                <div class="kpi-label" data-en="Stakeholder &amp; Labour Interviews" data-es="Entrevistas a Agentes y Sindicatos">Stakeholder &amp; Labour Interviews</div>
+              </div>
+              <div>
+                <div class="kpi-num">4 Yrs</div>
+                <div class="kpi-label" data-en="Mixed-Methods + FPI PhD Training" data-es="Métodos Mixtos + Contrato FPI">Mixed-Methods + FPI PhD Training</div>
+              </div>
+              <div>
+                <div class="kpi-num">100%</div>
+                <div class="kpi-label" data-en="Open Access (ENCA / Law 17/2022)" data-es="Acceso Abierto (ENCA / Ley 17/2022)">Open Access (ENCA / Law 17/2022)</div>
+              </div>
+            </div>
+            <p class="hero-panel-note"
+               data-en="Led by IP1 Pedro Ferreira Marques and IP2 Davide Consoli at INGENIO (CSIC–UPV), in collaboration with Richard Woolley, Irene Monsonís, and Rosina Moreno (AQR–UB)."
+               data-es="Dirigido por IP1 Pedro Ferreira Marques e IP2 Davide Consoli en INGENIO (CSIC–UPV), junto a Richard Woolley, Irene Monsonís y Rosina Moreno (AQR–UB).">
+              Led by IP1 Pedro Ferreira Marques and IP2 Davide Consoli at INGENIO (CSIC–UPV), in collaboration with Richard Woolley, Irene Monsonís, and Rosina Moreno (AQR–UB).
+            </p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- MANDATORY FUNDING ACKNOWLEDGMENT BANNER -->
+      <div class="funding-banner">
+        <div class="container funding-banner-inner">
+          <div class="funding-logos" aria-label="Official Funding Bodies">
+            <div class="logo-badge">
+              <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="4.5" fill="#AA151B"/><rect y="4.5" width="24" height="9" fill="#F1BF00"/><rect y="13.5" width="24" height="4.5" fill="#AA151B"/></svg>
+              <span>MINISTERIO DE CIENCIA,<br>INNOVACIÓN Y UNIVERSIDADES</span>
+            </div>
+            <div class="logo-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#C8102E"/><text x="12" y="15.5" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800" font-family="sans-serif">AEI</text></svg>
+              <span>AGENCIA ESTATAL DE<br>INVESTIGACIÓN</span>
+            </div>
+            <div class="logo-badge">
+              <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" fill="#003399"/><circle cx="13" cy="9" r="5" fill="none" stroke="#FFCC00" stroke-width="1.6" stroke-dasharray="1.6 1.6"/></svg>
+              <span>COFINANCIADO POR<br>LA UNIÓN EUROPEA (FEDER)</span>
+            </div>
+          </div>
+          <div class="funding-copy"
+               data-en="Grant PID2025-XXXXXX-I00 funded by MICIU/AEI/10.13039/501100011033 and co-funded by the European Union (FEDER). Convocatoria 2025 — Proyectos de Generación de Conocimiento."
+               data-es="Proyecto PID2025-XXXXXX-I00 financiado por MICIU/AEI/10.13039/501100011033 y cofinanciado por la Unión Europea (FEDER). Convocatoria 2025 — Proyectos de Generación de Conocimiento.">
+            Grant PID2025-XXXXXX-I00 funded by MICIU/AEI/10.13039/501100011033 and co-funded by the European Union (FEDER). Convocatoria 2025 — Proyectos de Generación de Conocimiento.
+          </div>
+        </div>
+      </div>
+
+      <!-- KEY RESEARCH QUESTIONS (COLOUR-CODED BY FOCAL AREA) -->
+      <div class="section">
+        <div class="container">
+          <div class="section-kicker" data-en="Core Research Questions" data-es="Preguntas Clave de Investigación">Core Research Questions</div>
+          <h2 data-en="Linking Governance, Innovation Frontier &amp; Social Justice" data-es="Conectando Gobernanza, Frontera Tecnológica y Justicia Social">Linking Governance, Innovation Frontier &amp; Social Justice</h2>
+
+          <div class="grid-4" style="margin-top:2rem;">
+            <article class="card card-top-bar card-fa2">
+              <div class="card-eyebrow" style="color:var(--fa2-governance);">RQ 1.1 · Qualitative</div>
+              <h3 data-en="Regional Governance Arrangements" data-es="Acuerdos de Gobernanza Regional">Regional Governance Arrangements</h3>
+              <p data-en="How do governance arrangements emerge in selected Just Transition regions in Spain and Portugal, and how do they shape socio-economic outcomes?"
+                 data-es="¿Cómo emergen los acuerdos de gobernanza en regiones de Transición Justa en España y Portugal, y cómo moldean sus resultados socioeconómicos?">
+                How do governance arrangements emerge in selected Just Transition regions in Spain and Portugal, and how do they shape socio-economic outcomes?
+              </p>
+              <span class="card-footer-link" onclick="navigate('project')" data-en="Read more →" data-es="Leer más →">Read more →</span>
+            </article>
+
+            <article class="card card-top-bar card-fa1">
+              <div class="card-eyebrow" style="color:var(--fa1-sustainability);">RQ 1.2 · Quantitative</div>
+              <h3 data-en="Breakthrough Green Diversification" data-es="Diversificación en Frontera Verde">Breakthrough Green Diversification</h3>
+              <p data-en="Are Just Transition regions able to leverage existing expertise to diversify into emerging breakthrough technological domains rather than mature sectors?"
+                 data-es="¿Logran las regiones de Transición Justa aprovechar sus capacidades previas para diversificarse hacia tecnologías emergentes de frontera?">
+                Are Just Transition regions able to leverage existing expertise to diversify into emerging breakthrough technological domains rather than mature sectors?
+              </p>
+              <span class="card-footer-link" onclick="navigate('project')" data-en="Read more →" data-es="Leer más →">Read more →</span>
+            </article>
+
+            <article class="card card-top-bar card-fa3">
+              <div class="card-eyebrow" style="color:var(--fa3-collaborative);">RQ 2.1 · Qualitative</div>
+              <h3 data-en="Labour Participation &amp; Justice" data-es="Participación Laboral y Justicia">Labour Participation &amp; Justice</h3>
+              <p data-en="How do trade unions, works councils, and worker collectives participate in industrial transition governance, including gender and intersectional equity?"
+                 data-es="¿Cómo participan los sindicatos, comités y colectivos laborales en la gobernanza de la transición industrial, integrando género e interseccionalidad?">
+                How do trade unions, works councils, and worker collectives participate in industrial transition governance, including gender and intersectional equity?
+              </p>
+              <span class="card-footer-link" onclick="navigate('project')" data-en="Read more →" data-es="Leer más →">Read more →</span>
+            </article>
+
+            <article class="card card-top-bar card-fa4">
+              <div class="card-eyebrow" style="color:var(--fa4-humancapital);">RQ 2.2 · Quantitative</div>
+              <h3 data-en="Distributional Effects on Households" data-es="Efectos Distributivos en Hogares">Distributional Effects on Households</h3>
+              <p data-en="What are the measurable effects of industrial decarbonisation on regional employment and household income inequality across EU Just Transition territories?"
+                 data-es="¿Cuáles son los efectos medibles de la descarbonización industrial sobre el empleo regional y la desigualdad de ingresos en Europa?">
+                What are the measurable effects of industrial decarbonisation on regional employment and household income inequality across EU Just Transition territories?
+              </p>
+              <span class="card-footer-link" onclick="navigate('project')" data-en="Read more →" data-es="Leer más →">Read more →</span>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE IBERIAN CASE STUDY EXPLORER -->
+      <div class="section section-alt">
+        <div class="container">
+          <div class="section-kicker" data-en="Comparative Fieldwork · EU Just Transition Fund" data-es="Trabajo de Campo Comparado · Fondo de Transición Justa UE">Comparative Fieldwork · EU Just Transition Fund</div>
+          <h2 data-en="Four Iberian Just Transition Territories" data-es="Cuatro Territorios Ibéricos en Transición Justa">Four Iberian Just Transition Territories</h2>
+
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" onclick="selectTerritory('teruel', this)">Teruel (ES)</button>
+            <button class="tab-btn" onclick="selectTerritory('almeria', this)">Almería (ES)</button>
+            <button class="tab-btn" onclick="selectTerritory('alentejo', this)">Alentejo Litoral (PT)</button>
+            <button class="tab-btn" onclick="selectTerritory('medio', this)">Médio Tejo (PT)</button>
+          </div>
+
+          <div class="territory-box" id="territory-display">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2: THE PROJECT (OBJECTIVES, METHODOLOGY & WORK PLAN)
+         ============================================================ -->
+    <section id="page-project" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-kicker" data-en="Theoretical Framework &amp; Objectives" data-es="Marco Teórico y Objetivos">Theoretical Framework &amp; Objectives</div>
+          <h1 data-en="From Reactive Adaptation to Transformative Resilience" data-es="De la Adaptación Reactiva a la Resiliencia Transformadora">From Reactive Adaptation to Transformative Resilience</h1>
+          <p class="lead" style="margin-top:1rem;"
+             data-en="Meeting EU 2030–2050 net-zero targets requires doubling climate investments (estimated at 5.1% of EU GDP or €813B–€1.5T/year), yet the territories most exposed to decarbonisation shocks often lack thick innovation systems. JUST-CLIMATE operationalises regional transformative resilience across multi-scalar governance (local, regional, national, EU) and four dimensions of justice: distributive, procedural, recognition, and restorative."
+             data-es="Cumplir los objetivos europeos de neutralidad climática 2030–2050 exige duplicar la inversión verde (5,1% del PIB UE o entre 813.000 M€ y 1,5 billones €/año), pero los territorios más expuestos suelen contar con sistemas de innovación más débiles. JUST-CLIMATE operacionaliza la resiliencia regional transformadora mediante un enfoque multiescalar y cuatro dimensiones de la justicia: distributiva, procedimental, de reconocimiento y restaurativa.">
+            Meeting EU 2030–2050 net-zero targets requires doubling climate investments (estimated at 5.1% of EU GDP or €813B–€1.5T/year), yet the territories most exposed to decarbonisation shocks often lack thick innovation systems. JUST-CLIMATE operationalises regional transformative resilience across multi-scalar governance (local, regional, national, EU) and four dimensions of justice: distributive, procedural, recognition, and restorative.
+          </p>
+
+          <div class="grid-2" style="margin-top:2.5rem;">
+            <div class="card card-top-bar card-fa2">
+              <div class="card-eyebrow" style="color:var(--fa2-governance);">Specific Objective 1 (SO1)</div>
+              <h3 data-en="Innovation System Governance &amp; Industrial Transition" data-es="Gobernanza del Sistema de Innovación y Transición Industrial">Innovation System Governance &amp; Industrial Transition</h3>
+              <p data-en="Examine meso-level innovation system governance in Just Transition regions—firms, universities, technological centres, public agencies, and civil society—to determine how inclusive, boundary-spanning networks attract high value-added green activities."
+                 data-es="Analizar la gobernanza meso del sistema de innovación en regiones de Transición Justa —empresas, universidades, centros tecnológicos, administraciones y sociedad civil— para evaluar cómo las redes inclusivas impulsan actividades verdes de alto valor añadido.">
+                Examine meso-level innovation system governance in Just Transition regions—firms, universities, technological centres, public agencies, and civil society—to determine how inclusive, boundary-spanning networks attract high value-added green activities.
+              </p>
+            </div>
+            <div class="card card-top-bar card-fa4">
+              <div class="card-eyebrow" style="color:var(--fa4-humancapital);">Specific Objective 2 (SO2)</div>
+              <h3 data-en="Distributional Consequences &amp; Labour Organisation" data-es="Consecuencias Distributivas y Organización Laboral">Distributional Consequences &amp; Labour Organisation</h3>
+              <p data-en="Investigate how green industrial restructuring reshapes employment, skill transfer, reskilling, and household income distribution—explicitly addressing gender-blind and intersectional gaps in EU Fit for 55, NECPs, and JTF strategies."
+                 data-es="Estudiar cómo la reestructuración industrial verde transforma el empleo, la transferencia de competencias, la recualificación y la distribución de renta, cubriendo los vacíos de género e interseccionalidad en Fit for 55, los PNIEC y el FTJ.">
+                Investigate how green industrial restructuring reshapes employment, skill transfer, reskilling, and household income distribution—explicitly addressing gender-blind and intersectional gaps in EU Fit for 55, NECPs, and JTF strategies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIXED-METHODS ARCHITECTURE -->
+      <div class="section section-alt">
+        <div class="container">
+          <div class="section-kicker" data-en="Mixed-Methods Social Science Design" data-es="Diseño de Métodos Mixtos en Ciencias Sociales">Mixed-Methods Social Science Design</div>
+          <h2 data-en="Work Packages &amp; Empirical Strategy" data-es="Actividades y Estrategia Empírica">Work Packages &amp; Empirical Strategy</h2>
+
+          <div class="grid-2" style="margin-top:1.75rem;">
+            <div class="card">
+              <div class="card-eyebrow" style="color:var(--fa2-governance);">Activity 1 · Lead: Pedro Marques (Y1–Y3)</div>
+              <h3 data-en="Qualitative Multi-Case Studies: Governance" data-es="Estudios de Caso Cualitativos: Gobernanza">Qualitative Multi-Case Studies: Governance</h3>
+              <p data-en="Stakeholder mapping and ~10 semi-structured interviews per territory in Teruel, Almería, Alentejo Litoral, and Médio Tejo examining actor mobilization, institutional inclusiveness, and multi-level EU/national policy translation."
+                 data-es="Mapeo de actores y ~10 entrevistas semiestructuradas por territorio en Teruel, Almería, Alentejo Litoral y Médio Tejo, analizando movilización, inclusividad institucional y traducción de políticas europeas y nacionales.">
+                Stakeholder mapping and ~10 semi-structured interviews per territory in Teruel, Almería, Alentejo Litoral, and Médio Tejo examining actor mobilization, institutional inclusiveness, and multi-level EU/national policy translation.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-eyebrow" style="color:var(--fa1-sustainability);">Activity 2 · Lead: Rosina Moreno (Y1–Y3)</div>
+              <h3 data-en="Patent &amp; Technological Frontier Econometrics" data-es="Econometría de Patentes y Frontera Tecnológica">Patent &amp; Technological Frontier Econometrics</h3>
+              <p data-en="Unit-record patent data from OECD REGPAT &amp; ICRIOS to measure breakthrough inventions (forward citations, first-time technological combinations, atypicality) alongside related and unrelated knowledge density across all EU JT regions."
+                 data-es="Microdatos de patentes de OECD REGPAT e ICRIOS para medir invenciones disruptivas (citas futuras, combinaciones tecnológicas inéditas, atipicidad) y densidad de conocimiento relacionado y no relacionado en todas las regiones FTJ europeas.">
+                Unit-record patent data from OECD REGPAT &amp; ICRIOS to measure breakthrough inventions (forward citations, first-time technological combinations, atypicality) alongside related and unrelated knowledge density across all EU JT regions.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-eyebrow" style="color:var(--fa3-collaborative);">Activity 3 · Lead: Richard Woolley (Y1–Y3)</div>
+              <h3 data-en="Labour Governance &amp; Justice Fieldwork" data-es="Trabajo de Campo sobre Gobernanza Laboral y Justicia">Labour Governance &amp; Justice Fieldwork</h3>
+              <p data-en="Mapping of trade unions, works councils, and worker collectives plus ~10 interviews per territory assessing formal/informal representation, co-decision, reskilling pathways, and gender/intersectional distributive justice."
+                 data-es="Mapeo de sindicatos, comités de empresa y colectivos laborales junto a ~10 entrevistas por región evaluando representación formal e informal, codecisión, recualificación y justicia distributiva con enfoque de género e interseccional.">
+                Mapping of trade unions, works councils, and worker collectives plus ~10 interviews per territory assessing formal/informal representation, co-decision, reskilling pathways, and gender/intersectional distributive justice.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-eyebrow" style="color:var(--fa4-humancapital);">Activity 4 · Lead: Davide Consoli (Y1–Y3)</div>
+              <h3 data-en="Distributional Analysis (EU-SILC Microdata)" data-es="Análisis Distributivo (Microdatos EU-SILC)">Distributional Analysis (EU-SILC Microdata)</h3>
+              <p data-en="Harmonised NUTS-2 household income panels from EU-SILC computing Gini indices, Theil dispersion indices, and inter-decile income ratios to estimate econometric impacts of industrial transition on regional inequality."
+                 data-es="Paneles armonizados de ingresos de hogares NUTS-2 a partir de EU-SILC calculando índice de Gini, índice de dispersión de Theil y ratios de renta para estimar el impacto econométrico de la transición industrial sobre la desigualdad.">
+                Harmonised NUTS-2 household income panels from EU-SILC computing Gini indices, Theil dispersion indices, and inter-decile income ratios to estimate econometric impacts of industrial transition on regional inequality.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-YEAR GANTT CHART & FPI DOCTORAL TRAINING -->
+      <div class="section">
+        <div class="container">
+          <div class="section-kicker" data-en="Work Plan &amp; Timeline (Cuatrimestres 1–12)" data-es="Cronograma de Trabajo (Cuatrimestres 1–12)">Work Plan &amp; Timeline (Cuatrimestres 1–12)</div>
+          <h2 data-en="4-Year Project Schedule &amp; Doctoral Training" data-es="Calendario a 4 Años y Formación Predoctoral">4-Year Project Schedule &amp; Doctoral Training</h2>
+
+          <div class="table-wrap" style="margin-top:1.5rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="min-width:260px;">Activity / Task</th>
+                  <th>Lead</th>
+                  <th colspan="3" style="text-align:center;">Year 1 (C1–C3)</th>
+                  <th colspan="3" style="text-align:center;">Year 2 (C4–C6)</th>
+                  <th colspan="3" style="text-align:center;">Year 3 (C7–C9)</th>
+                  <th colspan="3" style="text-align:center;">Year 4 (C10–C12)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Act 1 (1.1a–c):</strong> JT Governance Case Studies</td>
+                  <td>PM</td>
+                  <td class="gantt-cell"><span class="gantt-bar fa2"></span></td><td class="gantt-cell"><span class="gantt-bar fa2"></span></td><td class="gantt-cell"><span class="gantt-bar fa2"></span></td>
+                  <td class="gantt-cell"><span class="gantt-bar fa2"></span></td><td class="gantt-cell"><span class="gantt-bar fa2"></span></td><td class="gantt-cell"><span class="gantt-bar fa2"></span></td>
+                  <td class="gantt-cell"><span class="gantt-bar fa2"></span></td><td class="gantt-cell"><span class="gantt-bar fa2"></span></td><td class="gantt-cell"></td>
+                  <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+                </tr>
+                <tr>
+                  <td><strong>Act 2 (1.2a–c):</strong> Patent Diversification (REGPAT)</td>
+                  <td>RM</td>
+                  <td class="gantt-cell"><span class="gantt-bar fa1"></span></td><td class="gantt-cell"><span class="gantt-bar fa1"></span></td><td class="gantt-cell"><span class="gantt-bar fa1"></span></td>
+                  <td class="gantt-cell"><span class="gantt-bar fa1"></span></td><td class="gantt-cell"><span class="gantt-bar fa1"></span></td><td class="gantt-cell"><span class="gantt-bar fa1"></span></td>
+                  <td class="gantt-cell"><span class="gantt-bar fa1"></span></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+                  <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+                </tr>
+                <tr>
+                  <td><strong>Act 3 (2.1a–c):</strong> Labour Governance Fieldwork</td>
+                  <td>RW</td>
+                  <td class="gantt-cell"></td><td class="gantt-cell"><span class="gantt-bar fa3"></span></td><td class="gantt-cell"><span class="gantt-bar fa3"></span></td>
+                  <td class="gantt-cell"><span class="gantt-bar fa3"></span></td><td class="gantt-cell"><span class="gantt-bar fa3"></span></td><td class="gantt-cell"><span class="gantt-bar fa3"></span></td>
+                  <td class="gantt-cell"><span class="gantt-bar fa3"></span></td><td class="gantt-cell"><span class="gantt-bar fa3"></span></td><td class="gantt-cell"><span class="gantt-bar fa3"></span></td>
+                  <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+                </tr>
+                <tr>
+                  <td><strong>Act 4 (2.2a–c):</strong> Distributional Analysis (EU-SILC)</td>
+                  <td>DC</td>
+                  <td class="gantt-cell"><span class="gantt-bar"></span></td><td class="gantt-cell"><span class="gantt-bar"></span></td><td class="gantt-cell"><span class="gantt-bar"></span></td>
+                  <td class="gantt-cell"><span class="gantt-bar"></span></td><td class="gantt-cell"><span class="gantt-bar"></span></td><td class="gantt-cell"><span class="gantt-bar"></span></td>
+                  <td class="gantt-cell"><span class="gantt-bar"></span></td><td class="gantt-cell"><span class="gantt-bar"></span></td><td class="gantt-cell"></td>
+                  <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+                </tr>
+                <tr>
+                  <td><strong>Act 3.1–3.3:</strong> Valencia Policy Workshop, Conferences &amp; OA Papers</td>
+                  <td>PM / DC</td>
+                  <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+                  <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+                  <td class="gantt-cell"><span class="gantt-bar dark"></span></td><td class="gantt-cell"><span class="gantt-bar dark"></span></td><td class="gantt-cell"><span class="gantt-bar dark"></span></td>
+                  <td class="gantt-cell"><span class="gantt-bar dark"></span></td><td class="gantt-cell"><span class="gantt-bar dark"></span></td><td class="gantt-cell"><span class="gantt-bar dark"></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card" style="margin-top:2rem; border-left:4px solid var(--ingenio-red);">
+            <div class="card-eyebrow" data-en="Predoctoral Training (FPI)" data-es="Formación Predoctoral (FPI)">Predoctoral Training (FPI)</div>
+            <h3 data-en="Interuniversity PhD Programme in Local Development and International Cooperation" data-es="Programa de Doctorado Interuniversitario en Desarrollo Local y Cooperación Internacional">Interuniversity PhD Programme in Local Development and International Cooperation</h3>
+            <p data-en="Offered jointly by Universitat Politècnica de València (UPV), Universitat Jaume I (UJI), and Universitat de València (UV). The funded PhD fellow completes 600 equivalent training hours (including ≥60 cross-curricular hours) in Spanish and English, actively contributing to case-study fieldwork and international dissemination."
+               data-es="Impartido conjuntamente por la Universitat Politècnica de València (UPV), la Universitat Jaume I (UJI) y la Universitat de València (UV). El/la investigador/a predoctoral completará 600 horas de formación (≥60 h transversales) en español e inglés, participando activamente en el trabajo de campo y difusión internacional.">
+              Offered jointly by Universitat Politècnica de València (UPV), Universitat Jaume I (UJI), and Universitat de València (UV). The funded PhD fellow completes 600 equivalent training hours (including ≥60 cross-curricular hours) in Spanish and English, actively contributing to case-study fieldwork and international dissemination.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 3: RESEARCH TEAM
+         ============================================================ -->
+    <section id="page-team" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-kicker" data-en="Principal Investigators &amp; Consortium" data-es="Investigadores Principales y Consorcio">Principal Investigators &amp; Consortium</div>
+          <h1 data-en="Research Team" data-es="Equipo de Investigación y Trabajo">Research Team</h1>
+          <p class="lead" style="margin-top:0.75rem;"
+             data-en="Bringing together five established scholars from INGENIO (CSIC-UPV) and AQR (Universitat de Barcelona) with over 100 joint and individual publications in top-tier economic geography, innovation studies, and regional economics journals."
+             data-es="Reúne a cinco investigadores consolidados de INGENIO (CSIC-UPV) y AQR (Universitat de Barcelona) con más de 100 publicaciones en revistas líderes de geografía económica, estudios de innovación y economía regional.">
+            Bringing together five established scholars from INGENIO (CSIC-UPV) and AQR (Universitat de Barcelona) with over 100 joint and individual publications in top-tier economic geography, innovation studies, and regional economics journals.
+          </p>
+
+          <div class="grid-2" style="margin-top:2.25rem;">
+            <!-- IP1 -->
+            <article class="team-card">
+              <div class="team-header">
+                <div class="avatar">PM</div>
+                <div>
+                  <span class="role-badge">IP 1 · Principal Investigator</span>
+                  <h3>Pedro Ferreira Marques</h3>
+                  <div style="font-size:0.84rem; color:var(--ingenio-muted);">Científico Titular · INGENIO (CSIC-UPV)</div>
+                </div>
+              </div>
+              <p style="font-size:0.9rem; color:var(--ingenio-muted);">
+                Specialist in economic geography, regional development, regional innovation systems, and public policy. Author of 40+ indexed publications and policy reports for the OECD, European Commission, and Generalitat Valenciana. Leads Activity 1 (Governance Case Studies).
+              </p>
+              <div class="profile-links">
+                <a class="profile-link" href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a>
+                <a class="profile-link" href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>
+                <a class="profile-link" href="https://www.ingenio.upv.es/en/people/" target="_blank" rel="noopener">INGENIO Profile</a>
+              </div>
+            </article>
+
+            <!-- IP2 -->
+            <article class="team-card">
+              <div class="team-header">
+                <div class="avatar">DC</div>
+                <div>
+                  <span class="role-badge">IP 2 · Co-Principal Investigator</span>
+                  <h3>Davide Consoli</h3>
+                  <div style="font-size:0.84rem; color:var(--ingenio-muted);">Investigador Científico &amp; Director · INGENIO (CSIC-UPV)</div>
+                </div>
+              </div>
+              <p style="font-size:0.9rem; color:var(--ingenio-muted);">
+                Expert in innovation studies, spatial diffusion of innovation, skills, and labour market dynamics with 70+ indexed articles, books, and EC/NHS policy reports. Leads Activity 4 (EU-SILC Distributional Analysis) and international dissemination.
+              </p>
+              <div class="profile-links">
+                <a class="profile-link" href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a>
+                <a class="profile-link" href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>
+                <a class="profile-link" href="https://www.ingenio.upv.es/en/people/" target="_blank" rel="noopener">INGENIO Profile</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid-3" style="margin-top:1.5rem;">
+            <article class="team-card">
+              <div class="team-header">
+                <div class="avatar" style="background:var(--fa1-sustainability);">RM</div>
+                <div>
+                  <span class="role-badge" style="color:var(--fa1-sustainability); background:#ECFDF5;">Research Team</span>
+                  <h3>Rosina Moreno</h3>
+                  <div style="font-size:0.82rem; color:var(--ingenio-muted);">Full Professor &amp; Director, AQR · UB</div>
+                </div>
+              </div>
+              <p style="font-size:0.88rem; color:var(--ingenio-muted);">
+                Director of the Regional Quantitative Analysis (AQR) group at the University of Barcelona. Specialist in spatial econometrics and regional innovation. Leads Activity 2 (REGPAT Frontier Diversification).
+              </p>
+              <div class="profile-links">
+                <a class="profile-link" href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a>
+                <a class="profile-link" href="https://scholar.google.com/" target="_blank" rel="noopener">Scholar</a>
+                <a class="profile-link" href="https://www.ub.edu/aqr/" target="_blank" rel="noopener">AQR–UB</a>
+              </div>
+            </article>
+
+            <article class="team-card">
+              <div class="team-header">
+                <div class="avatar" style="background:var(--fa3-collaborative);">RW</div>
+                <div>
+                  <span class="role-badge" style="color:var(--fa3-collaborative); background:#FEF3C7;">Research Team</span>
+                  <h3>Richard Woolley</h3>
+                  <div style="font-size:0.82rem; color:var(--ingenio-muted);">Científico Titular · INGENIO (CSIC-UPV)</div>
+                </div>
+              </div>
+              <p style="font-size:0.88rem; color:var(--ingenio-muted);">
+                Sociologist of science, innovation, and skills (30+ articles, ~1,950 Google Scholar citations, 80+ international conference presentations). Leads Activity 3 (Labour Governance &amp; Justice).
+              </p>
+              <div class="profile-links">
+                <a class="profile-link" href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a>
+                <a class="profile-link" href="https://scholar.google.com/" target="_blank" rel="noopener">Scholar</a>
+                <a class="profile-link" href="https://www.ingenio.upv.es/en/people/" target="_blank" rel="noopener">INGENIO</a>
+              </div>
+            </article>
+
+            <article class="team-card">
+              <div class="team-header">
+                <div class="avatar" style="background:var(--fa2-governance);">IM</div>
+                <div>
+                  <span class="role-badge" style="color:var(--fa2-governance); background:#EFF6FF;">Working Team</span>
+                  <h3>Irene Monsonís Payá</h3>
+                  <div style="font-size:0.82rem; color:var(--ingenio-muted);">Research Manager · INGENIO (CSIC-UPV)</div>
+                </div>
+              </div>
+              <p style="font-size:0.88rem; color:var(--ingenio-muted);">
+                Specialist in participatory methodologies, Responsible Research and Innovation (RRI), ethics, deliberative round tables, and qualitative fieldwork (H2020 SUPER MoRRI). Co-leads fieldwork &amp; ethics protocols.
+              </p>
+              <div class="profile-links">
+                <a class="profile-link" href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a>
+                <a class="profile-link" href="https://www.ingenio.upv.es/persona/?id=44" target="_blank" rel="noopener">INGENIO</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="card" style="margin-top:1.5rem; background:var(--ingenio-surface);">
+            <div class="card-eyebrow">Working Team · Predoctoral Fellowship (FPI)</div>
+            <h3 data-en="Predoctoral Researcher (Recruiting — Convocatoria 2025)" data-es="Investigador/a Predoctoral FPI (Convocatoria 2025)">Predoctoral Researcher (Recruiting — Convocatoria 2025)</h3>
+            <p data-en="Associated 4-year predoctoral contract hosted at INGENIO (CSIC-UPV) within the Interuniversity PhD Programme in Local Development and International Cooperation (UPV–UJI–UV), contributing to Acts 1 &amp; 3 fieldwork across Spain and Portugal."
+               data-es="Contrato predoctoral de 4 años asociado al proyecto en INGENIO (CSIC-UPV) dentro del Doctorado Interuniversitario en Desarrollo Local y Cooperación Internacional (UPV–UJI–UV), participando en las Actividades 1 y 3 en España y Portugal.">
+              Associated 4-year predoctoral contract hosted at INGENIO (CSIC-UPV) within the Interuniversity PhD Programme in Local Development and International Cooperation (UPV–UJI–UV), contributing to Acts 1 &amp; 3 fieldwork across Spain and Portugal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 4: PUBLICATIONS & OUTPUTS
+         ============================================================ -->
+    <section id="page-publications" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-kicker" data-en="Open Access Dissemination · ENCA 2023–2027" data-es="Difusión en Acceso Abierto · ENCA 2023–2027">Open Access Dissemination · ENCA 2023–2027</div>
+          <h1 data-en="Publications &amp; Policy Outputs" data-es="Publicaciones y Resultados">Publications &amp; Policy Outputs</h1>
+          <p class="lead" style="margin-top:0.75rem;"
+             data-en="In compliance with Spain's Law 17/2022 and ENCA, all peer-reviewed articles, working papers, and policy briefs will be deposited in Open Access via DIGITAL.CSIC (ConCiencia) and Zenodo."
+             data-es="En cumplimiento de la Ley 17/2022 y la Estrategia Nacional de Ciencia Abierta (ENCA), todos los artículos, documentos de trabajo e informes políticos se depositarán en Acceso Abierto en DIGITAL.CSIC (ConCiencia) y Zenodo.">
+            In compliance with Spain's Law 17/2022 and ENCA, all peer-reviewed articles, working papers, and policy briefs will be deposited in Open Access via DIGITAL.CSIC (ConCiencia) and Zenodo.
+          </p>
+
+          <div class="filter-row" style="margin-top:2rem;">
+            <div class="tab-bar" style="margin:0; border:none; padding:0;">
+              <button class="tab-btn active" onclick="filterPubs('all', this)">All</button>
+              <button class="tab-btn" onclick="filterPubs('article', this)">Articles</button>
+              <button class="tab-btn" onclick="filterPubs('policy', this)">Policy Briefs</button>
+              <button class="tab-btn" onclick="filterPubs('foundation', this)">Prior Track Record</button>
+            </div>
+            <input type="search" id="pub-search" class="search-input" placeholder="Search title, author, journal..." oninput="renderPubs()" />
+          </div>
+
+          <div id="pub-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 5: OPEN DATA & RESOURCES (FAIR & ETHICS)
+         ============================================================ -->
+    <section id="page-data" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-kicker" data-en="FAIR Principles · Law 17/2022 &amp; ENCA" data-es="Principios FAIR · Ley 17/2022 y ENCA">FAIR Principles · Law 17/2022 &amp; ENCA</div>
+          <h1 data-en="Open Data, Codebooks &amp; Ethical Protocols" data-es="Datos Abiertos, Códigos y Protocolos Éticos">Open Data, Codebooks &amp; Ethical Protocols</h1>
+          <p class="lead" style="margin-top:0.75rem;"
+             data-en="JUST-CLIMATE makes anonymized replication packages, econometric scripts, interview protocols, and public data visualisations openly accessible while safeguarding participant confidentiality under GDPR."
+             data-es="JUST-CLIMATE ofrece paquetes de replicación anonimizados, scripts econométricos, protocolos de entrevista y herramientas públicas de visualización protegiendo la confidencialidad conforme al RGPD.">
+            JUST-CLIMATE makes anonymized replication packages, econometric scripts, interview protocols, and public data visualisations openly accessible while safeguarding participant confidentiality under GDPR.
+          </p>
+
+          <!-- FAIR MATRIX -->
+          <div class="grid-4" style="margin-top:2rem;">
+            <div class="card card-top-bar card-fa4">
+              <div class="fair-letter">F</div>
+              <h3>Findable</h3>
+              <p>Persistent DOIs assigned to all datasets, scripts, and policy briefs via DIGITAL.CSIC and Zenodo with rich Dublin Core &amp; DataCite metadata.</p>
+            </div>
+            <div class="card card-top-bar card-fa2">
+              <div class="fair-letter" style="color:var(--fa2-governance);">A</div>
+              <h3>Accessible</h3>
+              <p>Open-access downloads under CC-BY 4.0 (data/docs) and MIT (code). Restricted qualitative transcripts follow controlled anonymised access.</p>
+            </div>
+            <div class="card card-top-bar card-fa1">
+              <div class="fair-letter" style="color:var(--fa1-sustainability);">I</div>
+              <h3>Interoperable</h3>
+              <p>Harmonised NUTS-2/NUTS-3 regional identifiers, IPC/CPC patent classifications (OECD REGPAT), and standard CSV/Stata/R formats.</p>
+            </div>
+            <div class="card card-top-bar card-fa3">
+              <div class="fair-letter" style="color:var(--fa3-collaborative);">R</div>
+              <h3>Reusable</h3>
+              <p>Accompanied by transparent Data Management Plans (DMP), variable codebooks, replication do-files, and documented ethical consent templates.</p>
+            </div>
+          </div>
+
+          <!-- OPEN RESOURCES TABLE -->
+          <h2 style="margin-top:3rem;" data-en="Planned Open Datasets &amp; Instruments" data-es="Conjuntos de Datos e Instrumentos Previstos">Planned Open Datasets &amp; Instruments</h2>
+          <div class="table-wrap" style="margin-top:1rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Resource / Package</th>
+                  <th>Activity</th>
+                  <th>Format &amp; Licence</th>
+                  <th>Repository</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>DMP &amp; Semi-Structured Interview Protocol</strong> (Governance &amp; Labour + Informed Consent Forms)</td>
+                  <td>Act 1 &amp; 3</td>
+                  <td>PDF / DOCX · CC-BY 4.0</td>
+                  <td><a href="https://digital.csic.es/" target="_blank" rel="noopener">DIGITAL.CSIC</a></td>
+                  <td>Year 1</td>
+                </tr>
+                <tr>
+                  <td><strong>EU JT Regions Breakthrough Innovation Dataset</strong> (Related/Unrelated Density &amp; Atypicality Scripts)</td>
+                  <td>Act 2</td>
+                  <td>CSV / Stata / R · MIT / CC-BY</td>
+                  <td><a href="https://zenodo.org/" target="_blank" rel="noopener">Zenodo</a></td>
+                  <td>Year 2–3</td>
+                </tr>
+                <tr>
+                  <td><strong>EU-SILC Regional Inequality Indicators</strong> (NUTS-2 Gini, Theil &amp; Income Ratio Replication Code)</td>
+                  <td>Act 4</td>
+                  <td>Stata .do / R · MIT</td>
+                  <td><a href="https://zenodo.org/" target="_blank" rel="noopener">Zenodo</a></td>
+                  <td>Year 2–3</td>
+                </tr>
+                <tr>
+                  <td><strong>Interactive Public Visualisation Dashboard</strong> (Territorial Cohesion &amp; Transition Explorer)</td>
+                  <td>Act 3.4</td>
+                  <td>Open Web App · CC-BY 4.0</td>
+                  <td><a href="https://www.ingenio.upv.es/" target="_blank" rel="noopener">INGENIO Web</a></td>
+                  <td>Year 3–4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 6: NEWS & EVENTS (INGENIO LATEST NEWS EDITORIAL STYLE)
+         ============================================================ -->
+    <section id="page-news" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-kicker" data-en="Latest News &amp; Events" data-es="Últimas Noticias y Eventos">Latest News &amp; Events</div>
+          <h1 data-en="Dissemination, Seminars &amp; Policy Dialogue" data-es="Difusión, Seminarios y Diálogo con Políticas">Dissemination, Seminars &amp; Policy Dialogue</h1>
+
+          <div class="grid-3" style="margin-top:2rem;">
+            <article class="card card-top-bar card-fa4">
+              <div class="card-eyebrow">Kick-off · Plan Nacional 2025</div>
+              <h3>JUST-CLIMATE Launches Across INGENIO (CSIC-UPV) and AQR (UB)</h3>
+              <p>Initial consortium meeting aligning stakeholder mapping in Teruel, Almería, Alentejo Litoral, and Médio Tejo alongside OECD REGPAT and EU-SILC database preparation.</p>
+              <span class="card-footer-link" onclick="navigate('project')">Project Overview →</span>
+            </article>
+
+            <article class="card card-top-bar card-fa2">
+              <div class="card-eyebrow" style="color:var(--fa2-governance);">International Conferences</div>
+              <h3>RSA, GCEG &amp; ERSA Conference Participation</h3>
+              <p>Team members present interim findings at the Regional Studies Association Annual Conference, Global Conference on Economic Geography, and European Regional Science Association.</p>
+              <span class="card-footer-link" onclick="navigate('publications')">View Outputs →</span>
+            </article>
+
+            <article class="card card-top-bar card-fa1">
+              <div class="card-eyebrow" style="color:var(--fa1-sustainability);">Valencia Policy Workshop · Year 3–4</div>
+              <h3>Two-Day International Policy &amp; Academic Workshop in València</h3>
+              <p>Hosted at INGENIO (CPI–UPV), convening 10–15 international scholars alongside policymakers from the OECD, European Commission, and regional transition agencies.</p>
+              <span class="card-footer-link" onclick="openModal('ethics')">Contact &amp; Press →</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       OFFICIAL INGENIO-STYLE FOOTER WITH MANDATORY LOGOS & LEGAL
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">JUST-CLIMATE · INGENIO [CSIC-UPV]</div>
+          <p style="line-height:1.6;">
+            Edificio 8E, acc. J, 4ª planta<br>
+            Ciutat Politècnica de la Innovació (CPI), UPV<br>
+            Camí de Vera, s/n · 46022 VALÈNCIA<br>
+            <a href="mailto:info@ingenio.upv.es" style="color:#FFFFFF;">info@ingenio.upv.es</a>
+          </p>
+          <div class="footer-emblems">
+            <span class="footer-emblem"><span style="display:inline-block;width:10px;height:10px;background:#C8102E;"></span> MICIU · AEI</span>
+            <span class="footer-emblem"><span style="display:inline-block;width:10px;height:10px;background:#003399;"></span> EU · FEDER</span>
+            <span class="footer-emblem">CSIC · UPV · UB</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-heading" data-en="Navigation" data-es="Navegación">Navigation</div>
+          <ul class="footer-links">
+            <li><button onclick="navigate('home')">Home / Inicio</button></li>
+            <li><button onclick="navigate('project')">Objectives &amp; Methodology</button></li>
+            <li><button onclick="navigate('team')">Research Team</button></li>
+            <li><button onclick="navigate('publications')">Publications &amp; Outputs</button></li>
+            <li><button onclick="navigate('data')">Open Data (FAIR)</button></li>
+            <li><button onclick="navigate('news')">News &amp; Events</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading" data-en="Open Science Repositories" data-es="Repositorios de Ciencia Abierta">Open Science Repositories</div>
+          <ul class="footer-links">
+            <li><a href="https://digital.csic.es/" target="_blank" rel="noopener">DIGITAL.CSIC (ConCiencia)</a></li>
+            <li><a href="https://zenodo.org/" target="_blank" rel="noopener">Zenodo EU Open Repository</a></li>
+            <li><a href="https://www.ingenio.upv.es/en/inicio-english/" target="_blank" rel="noopener">INGENIO (CSIC-UPV)</a></li>
+            <li><a href="https://www.ub.edu/aqr/" target="_blank" rel="noopener">AQR Research Group (UB)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading" data-en="Compliance &amp; Ethics" data-es="Cumplimiento y Ética">Compliance &amp; Ethics</div>
+          <ul class="footer-links">
+            <li><button onclick="openModal('privacy')">Política de Privacidad (GDPR)</button></li>
+            <li><button onclick="openModal('ethics')">Ethics Committee &amp; Informed Consent</button></li>
+            <li><button onclick="openModal('cookies')">Cookie Notice / Política de Cookies</button></li>
+            <li><button onclick="openModal('openscience')">Open Science Statement (Law 17/2022)</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          Grant <strong>PID2025-XXXXXX-I00</strong> funded by MICIU/AEI/10.13039/501100011033 and co-funded by the European Union (FEDER).
+        </div>
+        <div>© 2025–2029 JUST-CLIMATE · INGENIO (CSIC-UPV) &amp; AQR (UB)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMPLIANCE MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title" style="margin:0;">Legal &amp; Ethics Notice</h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body" style="font-size:0.92rem; color:var(--ingenio-muted); display:grid; gap:0.85rem;"></div>
+    </div>
+  </div>
+
+  <!-- GDPR COOKIE BANNER -->
+  <div class="cookie-banner" id="cookie-banner">
+    <div>
+      <strong>Privacy &amp; Cookies (GDPR):</strong> This academic website uses strictly necessary technical storage only—no third-party advertising trackers.
+      <a href="#cookies" style="color:#F5B8C2; text-decoration:underline; margin-left:0.4rem;" onclick="openModal('cookies'); return false;">Details</a>
+    </div>
+    <button class="btn btn-primary" style="padding:0.5rem 1rem;" onclick="acceptCookies()">Accept</button>
+  </div>
+
+  <script>
+    /* ============================================================
+       DATA: TERRITORIES, PUBLICATIONS & COMPLIANCE MODALS
+       ============================================================ */
+    const TERRITORIES = {
+      teruel: {
+        name: "Teruel (Aragón, Spain)",
+        profile: "Historic coal mining & thermal power closure (Andorra thermal plant); rural demographic fragility paired with renewable energy expansion.",
+        focus: "Examines how Convenios de Transición Justa, local institutions, and trade unions mediate new industrial investments and social cohesion.",
+        stats: [
+          ["NUTS-3 / Country", "ES242 · Spain"],
+          ["Legacy Sector", "Coal Mining & Thermal Power"],
+          ["Planned Interviews", "~20 (10 Governance + 10 Labour)"],
+          ["Key Policy Instrument", "EU JTF & Spanish Just Transition Agreements"]
+        ]
+      },
+      almeria: {
+        name: "Almería (Andalucía, Spain)",
+        profile: "Closure of the Carboneras thermal power plant alongside intensive agro-industrial, logistics, and renewable transition pressures.",
+        focus: "Analyses multi-scalar coordination between local municipalities, regional smart specialisation (RIS3), business associations, and labour unions.",
+        stats: [
+          ["NUTS-3 / Country", "ES611 · Spain"],
+          ["Legacy Sector", "Thermal Energy & Carbon-Intensive Industry"],
+          ["Planned Interviews", "~20 (10 Governance + 10 Labour)"],
+          ["Key Policy Instrument", "EU JTF & Andalusian RIS3 2021–2027"]
+        ]
+      },
+      alentejo: {
+        name: "Alentejo Litoral (Portugal)",
+        profile: "Sines coal power plant phase-out and energy-port industrial complex pivoting toward green hydrogen, data infrastructure, and renewables.",
+        focus: "Investigates whether large-scale external green investments generate inclusive local governance, skill transfer, and equitable territorial benefits.",
+        stats: [
+          ["NUTS-3 / Country", "PT181 · Portugal"],
+          ["Legacy Sector", "Coal Power (Sines) & Petrochemicals"],
+          ["Planned Interviews", "~20 (10 Governance + 10 Labour)"],
+          ["Key Policy Instrument", "PT Just Transition Territorial Plan (JTF)"]
+        ]
+      },
+      medio: {
+        name: "Médio Tejo (Portugal)",
+        profile: "Pego coal power plant decommissioning in an interior industrial territory navigating reindustrialisation and workforce reskilling.",
+        focus: "Evaluates procedural justice, social dialogue with worker collectives, and gender-sensitive reskilling opportunities in green value chains.",
+        stats: [
+          ["NUTS-3 / Country", "PT16I · Portugal"],
+          ["Legacy Sector", "Thermal Power (Pego) & Manufacturing"],
+          ["Planned Interviews", "~20 (10 Governance + 10 Labour)"],
+          ["Key Policy Instrument", "PT Just Transition Territorial Plan (JTF)"]
+        ]
+      }
+    };
+
+    const PUBLICATIONS = [
+      {
+        type: "article",
+        year: "2026–2029 (Planned)",
+        title: "Transformative Regional Resilience and Multi-Scalar Governance in Iberian Just Transition Territories",
+        authors: "Marques, P., Consoli, D., Woolley, R., & Monsonís, I.",
+        venue: "Target: Regional Studies / Journal of Economic Geography (Open Access)",
+        oa: "Gold / Green OA · DIGITAL.CSIC"
+      },
+      {
+        type: "article",
+        year: "2027–2029 (Planned)",
+        title: "Breakthrough Green Diversification in EU Just Transition Regions: Evidence from Recombinant Patent Data",
+        authors: "Moreno, R., & Consoli, D.",
+        venue: "Target: Research Policy / Economic Geography (Open Access)",
+        oa: "Zenodo + DIGITAL.CSIC"
+      },
+      {
+        type: "policy",
+        year: "2028 (Planned)",
+        title: "Policy Brief: Gender-Responsive and Labour-Inclusive Governance for the EU Just Transition Mechanism",
+        authors: "Woolley, R., Marques, P., Monsonís, I., & Consoli, D.",
+        venue: "JUST-CLIMATE Policy Series · INGENIO (CSIC-UPV)",
+        oa: "Open Access · CC-BY 4.0"
+      },
+      {
+        type: "foundation",
+        year: "2021–2024",
+        title: "Prior Project Track Record: JUST GREEN-INN — Innovación, Ambiente y Justicia Social (PID2020-119096RB-I00)",
+        authors: "Consoli, D., Marques, P., & Moreno, R.",
+        venue: "12 peer-reviewed articles (incl. Economic Geography & Research Policy), 3 book chapters, 14 international conferences.",
+        oa: "DIGITAL.CSIC Archive"
+      },
+      {
+        type: "foundation",
+        year: "2018–2020",
+        title: "Prior Project Track Record: GEOINNO-GREEN — Diversification, Knowledge & the Green Revolution (ECO2017-86976-R)",
+        authors: "Consoli, D., & Moreno, R.",
+        venue: "8 top-tier articles (Research Policy, Regional Studies, Economic Geography) & 10 international workshops.",
+        oa: "DIGITAL.CSIC Archive"
+      }
+    ];
+
+    const MODALS = {
+      privacy: {
+        title: "Política de Privacidad (GDPR / LOPDGDD)",
+        html: `<p><strong>Data Controller:</strong> Consejo Superior de Investigaciones Científicas (CSIC) — INGENIO (CSIC-UPV), Edificio 8E, acc. J, 4ª planta, Camí de Vera s/n, 46022 València.</p>
+               <p><strong>Purpose &amp; Legal Basis:</strong> Personal data collected during qualitative fieldwork (semi-structured interviews) or workshop registration are processed strictly for scientific research in the public interest under Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD), based on explicit informed consent.</p>
+               <p><strong>Rights:</strong> Participants may exercise rights of access, rectification, erasure, or objection at any time via CSIC's Data Protection Officer (delegadoprotecciondatos@csic.es).</p>`
+      },
+      ethics: {
+        title: "Ethics Committee & Informed Consent Protocol",
+        html: `<p>All empirical research involving human participants in Activities 1 and 3 (stakeholder and labour interviews in Spain and Portugal) adheres to the <strong>CSIC Ethics Committee (Comité de Ética del CSIC)</strong> guidelines and the European Code of Conduct for Research Integrity.</p>
+               <p>Before each interview, participants receive an Information Sheet and sign an Informed Consent Form. Audio recordings and transcripts are pseudonymised immediately, stored on encrypted institutional CSIC/UPV infrastructure, and never shared in identifiable form.</p>`
+      },
+      cookies: {
+        title: "Cookie Notice / Política de Cookies",
+        html: `<p>This project website follows a privacy-by-design approach. It uses only a single local storage preference (<code>justclimate_cookies_ok</code>) to remember that you dismissed this banner and your selected display language (EN/ES). No Google Analytics, advertising pixels, or cross-site tracking cookies are loaded.</p>`
+      },
+      openscience: {
+        title: "Open Science Alignment (Law 17/2022 & ENCA 2023–2027)",
+        html: `<p>In compliance with Article 37 of Spain's <strong>Law 17/2022 on Science, Technology and Innovation</strong> and the <strong>National Open Science Strategy (ENCA 2023–2027)</strong>, all peer-reviewed publications produced by JUST-CLIMATE will be made openly accessible upon publication (via Gold OA or immediate Green OA deposit in <strong>DIGITAL.CSIC / ConCiencia</strong> and <strong>Zenodo</strong>).</p>
+               <p>Underlying econometric code, NUTS-2/3 derived indicators, and anonymised methodological protocols follow FAIR principles (Findable, Accessible, Interoperable, Reusable).</p>`
+      }
+    };
+
+    let currentPubFilter = 'all';
+
+    /* ============================================================
+       NAVIGATION, LANGUAGE, TERRITORY & PUBLICATION LOGIC
+       ============================================================ */
+    function navigate(pageId) {
+      document.querySelectorAll('.page-view').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      document.getElementById('primary-nav').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('primary-nav').classList.toggle('open');
+    }
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function selectTerritory(key, btnEl) {
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      const t = TERRITORIES[key];
+      const box = document.getElementById('territory-display');
+      box.innerHTML = `
+        <div>
+          <div class="card-eyebrow">Selected Case Study Region</div>
+          <h3 style="font-size:1.35rem; margin-bottom:0.75rem;">${t.name}</h3>
+          <p style="margin-bottom:0.85rem; color:var(--ingenio-muted);">${t.profile}</p>
+          <p style="color:var(--ingenio-black); font-size:0.92rem;"><strong>Research Focus:</strong> ${t.focus}</p>
+        </div>
+        <div>
+          <ul class="meta-list">
+            ${t.stats.map(s => `<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function filterPubs(type, btnEl) {
+      currentPubFilter = type;
+      btnEl.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      renderPubs();
+    }
+
+    function renderPubs() {
+      const q = (document.getElementById('pub-search').value || '').toLowerCase();
+      const list = document.getElementById('pub-list');
+      const filtered = PUBLICATIONS.filter(p => {
+        const matchType = currentPubFilter === 'all' || p.type === currentPubFilter;
+        const matchText = (p.title + ' ' + p.authors + ' ' + p.venue).toLowerCase().includes(q);
+        return matchType && matchText;
+      });
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color:var(--ingenio-muted);">No matching outputs found.</p>`;
+        return;
+      }
+      list.innerHTML = filtered.map(p => `
+        <article class="pub-item">
+          <div class="pub-meta">
+            <span class="type-badge">${p.type}</span>
+            <span class="oa-badge">${p.oa}</span>
+            <span style="color:var(--ingenio-muted);">${p.year}</span>
+          </div>
+          <h3 style="margin-bottom:0.35rem;">${p.title}</h3>
+          <p style="font-size:0.9rem; color:var(--ingenio-black); margin-bottom:0.2rem;">${p.authors}</p>
+          <p style="font-size:0.86rem; color:var(--ingenio-muted);">${p.venue}</p>
+        </article>
+      `).join('');
+    }
+
+    function openModal(key) {
+      const m = MODALS[key];
+      document.getElementById('modal-title').textContent = m.title;
+      document.getElementById('modal-body').innerHTML = m.html;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function acceptCookies() {
+      try { localStorage.setItem('justclimate_cookies_ok', '1'); } catch (e) {}
+      document.getElementById('cookie-banner').classList.add('hidden');
+    }
+
+    // Initialize default views
+    selectTerritory('teruel');
+    renderPubs();
+    try {
+      if (localStorage.getItem('justclimate_cookies_ok') === '1') {
+        document.getElementById('cookie-banner').classList.add('hidden');
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
